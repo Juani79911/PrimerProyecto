@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- SEO básico -->
+  <meta name="description" content="Contacto - Envíanos tus dudas o sugerencias sobre la tienda de juegos.">
+  <meta name="keywords" content="contacto, soporte, sugerencias, tienda de juegos">
+  <link rel="canonical" href="https://tu-dominio-ejemplo.com/contacto/contacto.html">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="Contacto - Mi Página Web">
+  <meta property="og:description" content="Envíanos tus dudas o sugerencias sobre la tienda de juegos.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tu-dominio-ejemplo.com/contacto/contacto.html">
+  <meta name="twitter:card" content="summary">
+
+  <title>Contacto</title>
+  <link rel="icon" href="../img/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../pagina.css">
+  <link rel="stylesheet" href="../amigos y chat.js/amigos.css">
+  <link rel="stylesheet" href="contacto.css">
+</head>
+<body class="pagina">
+  <!-- Header copiado de pagina.html para mantener consistencia -->
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Navegación principal">
+      <div class="hamburguesa" id="hamburguesa">
+        ☰
+      </div>
+      <ul id="menu">
+        <ul>
+          <li class="logo">
+            <img src="../img/LogoPagina.png" alt="Mi Logo">
+            <!-- <p>Lodka</p> Nombre de la pagina -->
+          </li>
+          <li class="dropdown">
+            <a href="#">Inicio</a>
+            <ul class="submenu">
+              <li><a href="../pagina.html">Tienda</a></li>
+              <li><a href="#">Novedades</a></li>
+              <li><a href="#">Lista de deseados</a></li>
+            </ul>
+          </li>
+          <li><a href="#">Bibloteca</a></li>
+          <!--Menu de usuario -->
+          <li class="dropdown usuario">
+            <a href="#">Usuario</a>
+            <ul class="submenu">
+              <label for="toggle"></label>
+              <input type="checkbox" id="toggle" hidden>
+              <li><a href="#">Perfil</a></li>
+              <li><a href="../actividad.html">Actividad</a></li>
+              <li><a href="#">Amigos</a></li>
+            </ul>
+          </li>
+          <li><a href="./contacto.html">Contacto</a></li>
+
+          <!-- Carrito -->
+          <li class="carrito">
+            <a href="../cart.html" title="Carrito">
+              <i class="fas fa-shopping-cart"></i>
+              <span id="cartCount">0</span>
+            </a>
+          </li>
+
+          <li class="acceder"><a href="../acceder/acceder.html">Acceder</a></li>
+        </ul>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido-principal" style="padding-top:80px;">
+    <section id="contacto" class="contacto-contenedor">
+      <h1>Contacto</h1>
+      <p class="subtitulo">¿Tienes alguna duda o sugerencia? Escríbeme.</p>
+
+      <form id="contactForm" class="contact-form" novalidate>
+        <label for="name">Nombre</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="message">Mensaje</label>
+        <textarea id="message" name="message" rows="6" required></textarea>
+
+        <input type="hidden" name="_subject" value="Nuevo mensaje desde la web">
+
+        <div class="form-actions">
+          <button type="submit">Enviar</button>
+          <a class="volver" href="../pagina.html">Volver</a>
+        </div>
+
+        <div id="contactStatus" role="status" aria-live="polite" class="status"></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer copiado de pagina.html para mantenerlo en todas las secciones -->
+  <footer>
+    <ul class="footer-nav">
+      <li class="descargas"><a href="#"> <i class="fas fa-download"></i>Elementos descagados</a></li>
+      <li class="amigos"><a onclick="abrirChatYAmigos()"><i class="fas fa-users"></i>Amigos y chat</a><a href="#"></a></li>
+      <div id="chatModal">
+        <div id="chatHeader">
+          <div class="perfil-principal">
+            <img src="../img/avatar.jpg" alt="Avatar" class="avatar">
+            <span class="nombre-usuario">Juani79911</span>
+            <div class="estado-dropdown">
+              <span id="estadoActual">Conectado ▼</span>
+              <ul class="menu-estado">
+                <li data-estado="Conectado">Conectado</li>
+                <li data-estado="Ausente">Ausente</li>
+                <li data-estado="Invisible">Invisible</li>
+              </ul>
+            </div>
+          </div>
+          <span style="cursor:pointer;" onclick="cerrarChatYAmigos()">✖</span>
+        </div>
+        <div id="chatBody">
+          <div class="amigos">
+            <!-- ...existing friend items... -->
+            <div class="amigo">
+              <img src="../img/tomy avatar.png" alt="Avatar" class="avatar">
+              <div class="info-amigo">
+                <span class="nombre">Tomy</span>
+                <span class="estado-juego">CSGO</span>
+              </div>
+              <div class="estado-conexion"></div>
+            </div>
+            <!-- Agregar más amigos según sea necesario -->
+          </div>
+        </div>
+      </div>
+    </ul>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../amigos y chat.js/amigos.js"></script>
+  <script src="../pagina.js"></script>
+
+  <!-- Script para enviar el formulario a Formspree mediante fetch (AJAX) -->
+  <script>
+    (function(){
+      const FORM_ENDPOINT = 'https://formspree.io/f/FORM_ID'; // <-- Reemplaza FORM_ID por tu id real de Formspree
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('contactStatus');
+
+      if (!form) return;
+
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        status.textContent = 'Enviando...';
+        status.style.color = '#fff';
+
+        const formData = new FormData(form);
+
+        try {
+          const response = await fetch(FORM_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: formData
+          });
+
+          const result = await response.json().catch(() => ({}));
+
+          if (response.ok) {
+            status.textContent = 'Mensaje enviado. Gracias por contactarte.';
+            status.style.color = '#b7ffb7';
+            form.reset();
+          } else {
+            status.textContent = result?.error || 'Error al enviar el mensaje. Intenta de nuevo más tarde.';
+            status.style.color = '#ffb7b7';
+          }
+        } catch (err) {
+          status.textContent = 'Error de red. Verifica tu conexión e intenta nuevamente.';
+          status.style.color = '#ffb7b7';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

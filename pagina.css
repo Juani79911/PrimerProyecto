@@ -1,0 +1,569 @@
+/* ============================= */
+/* 🔹 ESTILO BASE */
+/* ============================= */
+body {
+  background: repeating-linear-gradient(#000000, #45006d, #000000);
+  margin: 0;
+}
+
+/* ============================= */
+/* 🔹 NAVBAR */
+/* ============================= */
+.navbar {
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+}
+
+.navbar ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+  background-color: #333333;
+  align-items: center;
+}
+
+.navbar ul li {
+  position: relative;
+}
+
+.navbar ul li.logo img {
+  height: 40px;
+  width: 40px;
+  display: block;
+  margin-right: 15px;
+}
+
+.navbar ul li.acceder {
+  margin-left: auto;
+}
+
+.navbar ul li a {
+  padding: 10px 20px;
+  display: block;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.3s;
+  color: white;
+  font-size: 18px;
+}
+
+.navbar ul li a:hover {
+  color: #b700ff;
+  border-radius: 13px;
+}
+
+/* 🔸 Submenús */
+.navbar ul li.dropdown {
+  position: relative;
+}
+
+.navbar ul li.dropdown .submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #252525;
+  border-radius: 4px;
+  min-width: 160px;
+  padding: 10px 0;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  z-index: 1000;
+  transition: 0.3s;
+}
+
+.navbar ul li.dropdown.active .submenu {
+  display: block;
+}
+
+.navbar ul li.dropdown .submenu li a {
+  padding: 12px 16px;
+  color: white;
+  display: block;
+}
+
+.navbar ul li.dropdown .submenu li a:hover {
+  background-color: #444;
+  color: #b700ff;
+}
+
+/* Usuario a la derecha */
+.usuario-derecha {
+  margin-right: 100px;
+}
+
+/* Carrito en navbar */
+.carrito {
+  margin-left: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.carrito a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: white;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.carrito a:hover {
+  background: rgba(183,0,255,0.06);
+  color: #b700ff;
+}
+
+#cartCount {
+  background: #ff3b3b;
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 12px;
+  font-weight: 700;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* ============================= */
+/* 🔹 MAIN */
+/* ============================= */
+main {
+  padding-top: calc(1em + 55px);
+  padding-bottom: calc(1em + 50px);
+  padding-left: calc(5em + 150px);
+  padding-right: calc(5em + 150px);
+}
+
+/* ============================= */
+/* 🔹 CONTENEDOR DE JUEGOS */
+/* ============================= */
+.contenedor-juegos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  padding: 20px;
+  color: white;
+}
+
+.contenedor-juegos .juego {
+  background-color: rgb(54, 56, 54);
+  box-shadow: #b700ff 0px 0px 8px;
+  border-radius: 5px;
+  padding: 8px;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: 0.3s;
+}
+
+.contenedor-juegos .juego:hover {
+  transform: scale(1.05);
+}
+
+/* Imagen del juego */
+.juego img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 3px;
+  margin-bottom: 5px;
+}
+
+/* Precio */
+.precioCosto {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: rgba(21, 255, 0, 0.253);
+  padding: 2px 5px;
+  border-radius: 3px;
+  align-self: flex-start;
+  margin: 2px 0;
+}
+
+/* Botón */
+button {
+  background-color: #757475;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 14px;
+  border: none;
+}
+
+button:hover {
+  background-color: #6b0479;
+  transition: 0.3s;
+}
+
+/* ============================= */
+/* 🔹 FOOTER */
+/* ============================= */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #333;
+  padding: 0;
+  height: 45px;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-nav li {
+  margin: 0 10px;
+}
+
+.footer-nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.3s;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+}
+
+.footer-nav i {
+  margin-right: 6px;
+}
+
+.footer-nav a:hover {
+  color: #b700ff;
+}
+
+/* Alinear elementos */
+.footer-nav li.amigos {
+  margin-left: 600px;
+  margin-top: 4px;
+  cursor: pointer;
+  padding-top: 5px;
+}
+
+.footer-nav li.descargas {
+  align-items: center;
+  margin-left: auto;
+  padding-top: 10px;
+}
+
+/* ============================= */
+/* 🔹 MODAL */
+/* ============================= */
+.modal {
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 1000;
+}
+
+.modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-contenido {
+  background: linear-gradient(rgb(87, 1, 121),rgb(30, 4, 46),rgb(57, 1, 80));
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 800px;
+  width: 90%;
+  position: relative;
+  transform: scale(0.7);
+  transition: transform 0.3s ease;
+  color: #fff;
+  text-align: left;
+}
+
+.modal.show .modal-contenido {
+  transform: scale(1);
+}
+
+.modal-body {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.modal-img img {
+  width: 200px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.modal-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+#modalPrecio {
+  color: #00ff00c9;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.categorias span {
+  background-color: #038803;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.cerrar {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  cursor: pointer;
+  font-size: 24px;
+}
+
+/* ============================= */
+/* 🔹 RESEÑAS (GLOBAL) -- ELIMINADO
+   Se eliminan los estilos para la sección de reseñas que aparecía al lado de los productos.
+   Las reseñas ahora solo se muestran dentro del modal; los estilos de modal-reviews se mantienen más abajo.
+*/
+
+/* Reseñas dentro del modal */
+.modal-reviews {
+  margin-left: 18px;
+  max-width: 420px;
+  color: #fff;
+}
+
+.modal-reviews h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  color: #fff;
+}
+
+.modal-reviews-list {
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* Tarjeta breve de reseña en modal */
+.modal-review-card {
+  background: linear-gradient(180deg, rgba(30,4,46,0.6), rgba(20,2,36,0.6));
+  border-radius: 8px;
+  padding: 8px;
+  border: 1px solid rgba(183,0,255,0.06);
+  box-shadow: 0 3px 10px rgba(183,0,255,0.03);
+}
+
+.review-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.review-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(90deg,#6b0479,#b700ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #fff;
+  font-size: 14px;
+}
+
+.review-name { font-weight: 700; color:#fff; }
+.review-rating { margin-left:auto; color: #ffd166; font-weight:700; }
+
+.review-text { color:#e8e0f3; font-size:13px; margin-top:6px; }
+
+/* Form dentro del modal */
+.modal-review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.modal-review-form input,
+.modal-review-form select,
+.modal-review-form textarea {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 8px;
+  border-radius: 8px;
+  color: #fff;
+  outline: none;
+  font-size: 13px;
+}
+
+.modal-review-form .form-actions {
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.modal-review-form button {
+  background: linear-gradient(90deg,#6b0479,#b700ff);
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Mensaje vacío */
+.modal-review-empty { color:#cfc6d9; font-size:13px; padding:6px 0; }
+
+/* ============================= */
+/* 🔹 MEDIA QUERIES RESPONSIVE */
+/* ============================= */
+
+/* --- Tablets --- */
+@media (max-width: 1024px) {
+  main {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .footer-nav li.amigos {
+    margin-left: 200px;
+  }
+}
+
+/* --- Móviles --- */
+@media (max-width: 768px) {
+  /* Navbar */
+  .navbar ul {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navbar ul li a {
+    font-size: 16px;
+    padding: 8px 15px;
+  }
+
+  .usuario-derecha {
+    margin: 0;
+  }
+
+  /* Main */
+  main {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  /* Juegos */
+  .contenedor-juegos {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+
+  /* Footer */
+  .footer-nav {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .footer-nav li.amigos,
+  .footer-nav li.descargas {
+    margin: 0;
+    padding: 5px 0;
+  }
+
+  /* Modal */
+  .modal-contenido {
+    max-width: 95%;
+    padding: 15px;
+  }
+
+  .modal-body {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .modal-img img {
+    width: 100%;
+    max-width: 250px;
+  }
+}
+
+/* === NAVBAR HAMBURGUESA === */
+.hamburguesa {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;
+  margin-left: 15px;
+}
+
+/* Ocultamos el menú en móvil hasta que se presione */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hamburguesa {
+    display: block;
+  }
+
+  .navbar ul {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background-color: #1c1c1c;
+    padding: 0;
+    margin: 0;
+  }
+
+  .navbar ul.activo {
+    display: flex;
+  }
+
+  .navbar ul li {
+    width: 100%;
+    text-align: left;
+    border-bottom: 1px solid #333;
+  }
+
+  .navbar ul li a {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 18px;
+  }
+}

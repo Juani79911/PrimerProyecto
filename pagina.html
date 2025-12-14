@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="pagina.css">
+  <link rel="stylesheet" href="amigos y chat.js/amigos.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO básico -->
+    <meta name="description" content="Tienda de videojuegos: recomendaciones, novedades y reseñas. Encuentra tus juegos favoritos y gestiona tu biblioteca.">
+    <meta name="keywords" content="juegos, tienda, biblioteca, reseñas, multiplayer, indie, RPG, FPS">
+    <link rel="canonical" href="https://tu-dominio-ejemplo.com/pagina.html">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:title" content="Mi Página Web - Tienda de Juegos">
+    <meta property="og:description" content="Tienda de videojuegos: recomendaciones, novedades y reseñas. Encuentra tus juegos favoritos y gestiona tu biblioteca.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tu-dominio-ejemplo.com/pagina.html">
+    <meta property="og:image" content="https://tu-dominio-ejemplo.com/img/LogoPagina.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mi Página Web - Tienda de Juegos">
+    <meta name="twitter:description" content="Tienda de videojuegos: recomendaciones, novedades y reseñas.">
+
+    <title>Mi Página Web</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="pagina">
+    <header>
+          <nav class="navbar" role="navigation" aria-label="Navegación principal">
+    <div class="hamburguesa" id="hamburguesa">
+    ☰
+  </div>
+  <ul id="menu">
+        <ul>
+          <li class="logo">
+        <img src="img/LogoPagina.png" alt="Mi Logo">
+        <!-- <p>Lodka</p> Nombre de la pagina -->
+    </li>
+            <li class="dropdown">
+                <a href="#">Inicio</a>
+                <ul class="submenu">
+                    <li><a href="pagina.html">Tienda</a></li>
+                    <li><a href="#">Novedades</a></li>
+                    <li><a href="#">Lista de deseados</a></li>
+                </ul>
+            </li>
+            <li><a href="./pagina.html">Bibloteca</a></li>
+            <!--Menu de usuario -->
+            <li class="dropdown usuario">
+                <a href="#">Usuario</a>
+                <ul class="submenu">
+                  <label for="toggle"></label>
+                  <input type="checkbox" id="toggle" hidden>
+                    <li><a href="#">Perfil</a></li>
+                    <li><a href="../actividad.html">Actividad</a></li>
+                    <li><a href="#">Amigos</a></li>
+                </ul>
+            </li>
+            
+            <li><a href="./contacto/contacto.html">Contacto</a></li>
+
+            <!-- Carrito -->
+            <li class="carrito">
+              <a href="./cart.html" title="Carrito">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cartCount">0</span>
+              </a>
+            </li>
+
+            <li class="acceder"><a href="acceder/acceder.html">Acceder</a></li>
+        </ul>
+</nav>
+
+    </header>
+
+    <main id="contenido-principal">
+      <div class="contenedor-juegos">
+        <div class="juego" data-nombre="Counter-Strike 2" data-precio="Gratis" data-categorias="FPS, Disparos, Multijugador, Competitivo, JcJ" data-descripcion="Durante las dos últimas décadas, Counter‑Strike ha proporcionado una experiencia competitiva de primer nivel para los millones de jugadores de todo el mundo que contribuyeron a darle forma. Ahora el próximo capítulo en la historia de CS está a punto de comenzar. Hablamos de Counter‑Strike 2.">
+            <img src="img/csgo.jpg" alt="Counter-Strike 2">
+            <div class="precio">
+              <h3 class="precioCosto">Gratis</h3>
+            </div>
+        </div>
+        <div class="juego" data-nombre="Left 4 Dead 2" data-precio="$5.79" data-categorias="Zombies, Cooperativos, FPS, Multijugador" data-descripcion="Ambientado en el apocalipsis zombi, Left 4 Dead 2 (L4D2) es la esperadísima secuela del galardonado Left 4 Dead, el juego cooperativo número 1 de 2008. Este FPS cooperativo de acción y terror os llevará a ti y a tus amigos por las ciudades, pantanos y cementerios">
+              <img src="img/l4d2.jpg" alt="Left 4 Dead 2">
+            <div class="precio">
+              <h3 class="precioCosto">$5.79</h3>
+            </div>
+        </div>
+        <div class="juego" data-nombre="Genshin Impact" data-precio="Gratis" data-categorias="Anime, Gacha, Exploración, Mundo Abierto, Modo Historia" data-descripcion="">
+              <img src="img/genshin impact.jpg" alt="Genshin Impact" >
+            <div class="precio">
+              <h3 class="precioCosto">Gratis</h3>
+            </div>
+        </div>
+        <div class="juego" data-nombre="League of Legends" data-precio="Gratis" data-categorias="Moba, Tercera-Persona, Multijugador, JcJ, 5vs5" data-descripcion="">
+              <img src="img/lol.jpg" alt="League of Legends">
+            <div class="precio">
+              <h3 class="precioCosto">Gratis</h3>
+            </div>
+        </div>
+        <div class="juego" data-nombre="Valorant" data-precio="Gratis" data-categorias="FPS, Estrategia, Poderes, Primera-Persona, Competitivo, Disparos, JcJ" data-descripcion="">
+              <img src="img/valorant.jpg" alt="Valorant">
+            <div class="precio">
+              <h3 class="precioCosto">Gratis</h3>
+            </div>
+        </div>
+        <div class="juego" data-nombre="Hollow Knight" data-precio="$4.99" data-categorias="Metroidvania, Tipo«Dark Souls», Plataformas, 2D" data-descripcion="¡Forja tu propio camino en Hollow Knight! Una aventura épica a través de un vasto reino de insectos y héroes que se encuentra en ruinas. Explora cavernas tortuosas, combate contra criaturas corrompidas y entabla amistad con extraños insectos, todo en un estilo clásico en 2D dibujado">
+              <img src="img/hollow.avif" alt="Hollow Knight">
+            <div class="precio">
+              <h3 class="precioCosto">$4.99</h3>
+            </div>
+        </div>
+        <div class="juego" data-nombre="Silksong" data-precio="$6.99" data-categorias="Metroidvania, Dificiles, Indie, Tipo«Dark Souls»" data-descripcion="¡Descubre un vasto reino embrujado en Hollow Knight: Silksong! Explora, lucha y sobrevive mientras asciendes a la cima de un vasto reino gobernado por la seda y el canto.">
+              <img src="img/silksong.png" alt="Silksong">
+            <div class="precio">
+              <h3 class="precioCosto">$6.99</h3>
+            </div>
+        </div>
+        <div class="juego" data-nombre="Hogwarts Legacy"data-precio="$30.00" data-categorias="Magia, Mundo Abierto, Fantasía, Un jugador" data-descripcion="Hogwarts Legacy es un RPG inmersivo de acción en mundo abierto. Ahora puedes tomar el control de la acción y ser el centro de tu propia aventura en el mundo mágico.">
+              <img src="img/hogwarts.avif" alt="Hogwarts Legacy">
+            <div class="precio">
+              <h3 class="precioCosto">$30.00</h3>
+            </div>        
+      </div>
+
+      <div id="modalJuego" class="modal">
+        <div class="modal-contenido">
+          <span class="cerrar">&times;</span>
+    <div class="modal-body">
+      <!-- Imagen -->
+      <div class="modal-img">
+        <img id="modalImagen" src="" alt="Imagen del juego">
+      </div>
+
+            <!-- Info del juego -->
+            <div class="modal-info">
+              <h2 id="modalNombre"></h2>
+              <p id="modalDescripcion"></p>
+              <div id="modalCategorias" class="categorias"></div>
+              <p id="modalPrecio"></p>
+              <button id="modalComprar">Comprar</button>
+            </div>
+
+            <!-- Sección de reseñas vinculada al juego abierto -->
+            <div class="modal-reviews" aria-live="polite">
+              <h3>Reseñas</h3>
+              <div id="modalReviewsList" class="modal-reviews-list">
+                <!-- reseñas renderizadas por JS -->
+              </div>
+
+              <form id="modalReviewForm" class="modal-review-form" novalidate>
+                <input id="modalReviewName" name="name" type="text" placeholder="Tu nombre" />
+                <select id="modalReviewRating" name="rating" required>
+                  <option value="">Valoración</option>
+                  <option value="5">★★★★★</option>
+                  <option value="4">★★★★☆</option>
+                  <option value="3">★★★☆☆</option>
+                  <option value="2">★★☆☆☆</option>
+                  <option value="1">★☆☆☆☆</option>
+                </select>
+                <textarea id="modalReviewText" name="text" rows="3" placeholder="Tu reseña..." required></textarea>
+                <div class="form-actions">
+                  <button type="submit">Publicar</button>
+                  <span id="modalReviewStatus" class="status"></span>
+                </div>
+              </form>
+            </div>
+            <!-- /modal-reviews -->
+
+          </div>
+        </div>
+      </div>
+
+    </main>
+    <footer>
+            <ul class="footer-nav">
+                <li class="descargas"><a href="#"> <i class="fas fa-download"></i>Elementos descagados</a></li>
+                <li class="amigos"><a onclick="abrirChatYAmigos()"><i class="fas fa-users"></i>Amigos y chat</a><a href="#"></a></li>
+                <div id="chatModal">
+  <div id="chatHeader">
+    <div class="perfil-principal">
+      <img src="img/avatar.jpg" alt="Avatar" class="avatar">
+      <span class="nombre-usuario">Juani79911</span>
+      <div class="estado-dropdown">
+        <span id="estadoActual">Conectado ▼</span>
+        <ul class="menu-estado">
+          <li data-estado="Conectado">Conectado</li>
+          <li data-estado="Ausente">Ausente</li>
+          <li data-estado="Invisible">Invisible</li>
+        </ul>
+      </div>
+    </div>
+    <span style="cursor:pointer;" onclick="cerrarChatYAmigos()">✖</span>
+  </div>
+  <div id="chatBody">
+    <div class="amigos">
+      <!-- Ejemplo de amigo -->
+      <div class="amigo">
+        <img src="img/tomy avatar.png" alt="Avatar" class="avatar">
+        <div class="info-amigo">
+          <span class="nombre">Tomy</span>
+          <span class="estado-juego">CSGO</span>
+        </div>
+         <div class="estado-conexion"></div> <!-- Estado a la derecha -->
+      </div>
+      <div class="amigo">
+        <img src="img/caniche avatar.jpg" alt="Avatar" class="avatar">
+        <div class="info-amigo">
+          <span class="nombre">Caniche</span>
+          <span class="estado-juego">Left 4 Dead 2</span>
+        </div>
+        <div class="estado-conexion"></div> <!-- Estado a la derecha -->
+      </div>
+      <div class="amigo">
+        <img src="img/lula avatar.jpg" alt="Avatar" class="avatar">
+        <div class="info-amigo">
+          <span class="nombre">Lula</span>
+          <span class="estado-juego">Genshin Impact</span>
+        </div>
+         <div class="estado-conexion"></div> <!-- Estado a la derecha -->
+      </div>
+      <div class="amigo">
+        <img src="img/avatar joseph.jpg" alt="Avatar" class="avatar">
+        <div class="info-amigo">
+          <span class="nombre">Joseph</span>
+          <span class="estado-juego">League of Legends</span>
+        </div>
+         <div class="estado-conexion"></div> <!-- Estado a la derecha -->
+      </div>
+      <div class="amigo">
+        <img src="img/tony avatar.jpg" alt="Avatar" class="avatar">
+        <div class="info-amigo">
+          <span class="nombre">Tony</span>
+          <span class="estado-juego">League of Legends</span>
+        </div>
+         <div class="estado-conexion"></div> <!-- Estado a la derecha -->
+      </div>
+      <div class="amigo">
+        <img src="img/reysincorona avatar.gif" alt="Avatar" class="avatar">
+        <div class="info-amigo">
+          <span class="nombre">Rey sin corona</span>
+          <span class="estado-juego">League of Legends</span>
+        </div>
+         <div class="estado-conexion"></div> <!-- Estado a la derecha -->
+      </div><!-- Agregar más amigos igual -->
+    </div>
+  </div>
+</div>
+            </ul>
+            
+    </footer>
+<script src="amigos y chat.js/amigos.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>

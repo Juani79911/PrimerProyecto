@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Carrito de compras - revisa los juegos que vas a comprar y finaliza la compra.">
+  <meta name="keywords" content="carrito, compras, tienda, juegos">
+  <link rel="canonical" href="https://tu-dominio-ejemplo.com/cart.html">
+  <title>Carrito</title>
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="pagina.css">
+  <link rel="stylesheet" href="amigos y chat.js/amigos.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Estilos rápidos específicos del carrito */
+    .cart-contenedor { max-width: 900px; margin: 80px auto 120px; padding: 20px; background: rgba(0,0,0,0.45); border-radius: 10px; color: #fff; }
+    .cart-item { display:flex; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.04); }
+    .cart-item img { width:80px; height:60px; object-fit:cover; border-radius:6px; }
+    .cart-item .meta { flex:1; }
+    .cart-item .meta h3 { margin:0 0 6px 0; font-size:16px; }
+    .cart-item .acciones { display:flex; gap:8px; align-items:center; }
+    .empty { text-align:center; padding:30px 0; color:#ddd; }
+    .total { text-align:right; font-size:18px; margin-top:12px; font-weight:700; }
+    .btn-compra { background:linear-gradient(90deg,#6b0479,#b700ff); color:#fff; padding:10px 14px; border-radius:8px; border:none; cursor:pointer; }
+  </style>
+</head>
+<body class="pagina">
+  <!-- Header (idéntico al de las otras páginas) -->
+  <!-- ...existing header... -->
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Navegación principal">
+      <div class="hamburguesa" id="hamburguesa">☰</div>
+      <ul id="menu">
+        <ul>
+          <li class="logo"><img src="img/LogoPagina.png" alt="Mi Logo"></li>
+          <li><a href="pagina.html">Inicio</a></li>
+          <li><a href="pagina.html">Biblioteca</a></li>
+          <li><a href="./contacto/contacto.html">Contacto</a></li>
+
+          <!-- Carrito -->
+          <li class="carrito">
+            <a href="cart.html" title="Carrito"><i class="fas fa-shopping-cart"></i><span id="cartCount">0</span></a>
+          </li>
+
+          <li class="acceder"><a href="acceder/acceder.html">Acceder</a></li>
+        </ul>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido-principal">
+    <div class="cart-contenedor">
+      <h1>Tu carrito</h1>
+      <div id="cartList"></div>
+      <div id="cartEmpty" class="empty" style="display:none;">Tu carrito está vacío.</div>
+      <div id="cartTotal" class="total"></div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:12px;">
+        <button id="vaciarBtn" class="btn-compra" style="background:#555">Vaciar carrito</button>
+        <button id="comprarBtn" class="btn-compra">Comprar</button>
+      </div>
+      <div id="cartMsg" style="margin-top:12px;"></div>
+    </div>
+  </main>
+
+  <!-- Footer (copiado para consistencia) -->
+  <!-- ...existing footer... -->
+
+  <script src="amigos y chat.js/amigos.js"></script>
+  <script src="pagina.js"></script>
+  <script>
+    // Script simple para renderizar el carrito
+    (function(){
+      function getCart() { try { return JSON.parse(localStorage.getItem("cartItems")) || []; } catch { return []; } }
+      function saveCart(cart) { localStorage.setItem("cartItems", JSON.stringify(cart)); }
+
+      const listEl = document.getElementById('cartList');
+      const emptyEl = document.getElementById('cartEmpty');
+      const totalEl = document.getElementById('cartTotal');
+      const comprarBtn = document.getElementById('comprarBtn');
+      const vaciarBtn = document.getElementById('vaciarBtn');
+      const msg = document.getElementById('cartMsg');
+
+      function render() {
+        const cart = getCart();
+        listEl.innerHTML = '';
+        if (!cart.length) {
+          emptyEl.style.display = 'block';
+          totalEl.textContent = '';
+          return;
+        }
+        emptyEl.style.display = 'none';
+        let total = 0;
+        cart.forEach((item, idx) => {
+          const priceNum = Number(String(item.precio).replace(/[^0-9.-]+/g,"")) || 0;
+          total += priceNum;
+          const row = document.createElement('div');
+          row.className = 'cart-item';
+          // alt descriptivo usando nombre del juego
+          const imgAlt = item.nombre ? `Imagen de ${item.nombre}` : 'Imagen del juego';
+          row.innerHTML = `
+            <img src="${item.img || 'img/LogoPagina.png'}" alt="${imgAlt}">
+            <div class="meta">
+              <h3>${item.nombre}</h3>
+              <div>${item.precio}</div>
+            </div>
+            <div class="acciones">
+              <button data-idx="${idx}" class="btn-remove" style="background:#b700ff;color:#fff;padding:6px 10px;border-radius:6px;border:none;cursor:pointer;">Eliminar</button>
+            </div>
+          `;
+          listEl.appendChild(row);
+        });
+        totalEl.textContent = 'Total aproximado: $' + total.toFixed(2);
+      }
+
+      // Delegación para eliminar
+      listEl.addEventListener('click', (e) => {
+        if (e.target.matches('.btn-remove')) {
+          const idx = Number(e.target.getAttribute('data-idx'));
+          const cart = getCart();
+          cart.splice(idx,1);
+          saveCart(cart);
+          render();
+          // actualizar contador (pagina.js lo lee al cargar)
+          if (window.updateCartCount) window.updateCartCount();
+        }
+      });
+
+      vaciarBtn.addEventListener('click', () => {
+        saveCart([]);
+        render();
+        if (window.updateCartCount) window.updateCartCount();
+      });
+
+      comprarBtn.addEventListener('click', () => {
+        const cart = getCart();
+        if (!cart.length) {
+          msg.textContent = 'No hay items en el carrito.';
+          msg.style.color = '#ffb7b7';
+          return;
+        }
+        // Simulación de compra: vaciar carrito y mostrar mensaje
+        saveCart([]);
+        render();
+        if (window.updateCartCount) window.updateCartCount();
+        msg.textContent = 'Compra realizada (simulada). Gracias.';
+        msg.style.color = '#b7ffb7';
+      });
+
+      // Inicializar
+      render();
+    })();
+  </script>
+</body>
+</html>

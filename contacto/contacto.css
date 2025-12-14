@@ -1,0 +1,109 @@
+/* Contenedor del contacto */
+.contacto-contenedor {
+  max-width: 760px;
+  margin: 30px auto;
+  background: linear-gradient(180deg, rgba(20,8,20,0.6), rgba(10,2,12,0.6));
+  border: 1px solid rgba(183,0,255,0.12);
+  padding: 24px;
+  border-radius: 10px;
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(183,0,255,0.08);
+}
+
+/* Títulos */
+.contacto-contenedor h1 {
+  margin: 0 0 8px 0;
+  color: #fff;
+  font-size: 28px;
+}
+
+.contacto-contenedor .subtitulo {
+  margin: 0 0 18px 0;
+  color: #d9d1e6;
+}
+
+/* Formulario */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-form label {
+  font-size: 14px;
+  color: #e9e1f2;
+  margin-bottom: 4px;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #fff;
+  outline: none;
+  font-size: 14px;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #b700ff;
+  box-shadow: 0 0 0 4px rgba(183,0,255,0.06);
+}
+
+/* Botones y acciones */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.contact-form button {
+  background: linear-gradient(90deg,#6b0479,#b700ff);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.contact-form button:hover {
+  transform: translateY(-2px);
+}
+
+.contact-form .volver {
+  color: #d9d1e6;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* Estado del envío */
+.status {
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contacto-contenedor {
+    margin: 16px;
+    padding: 16px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-form .volver {
+    text-align: center;
+  }
+}
