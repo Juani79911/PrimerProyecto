@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const usuario = JSON.parse(localStorage.getItem("usuarioLogueado"));
 
     const usuarioLi = document.querySelector(".usuario"); // li completo
-    const biblotecaLi = document.querySelector('a[href="./pagina.html"]')?.parentElement; // li de Bibloteca
+    const biblotecaLi = document.querySelector('a[href="./index.html"]')?.parentElement; // li de Bibloteca
     const accederLi = document.querySelector(".acceder"); // Link "Acceder"
     const navbar = document.querySelector(".navbar ul");
 

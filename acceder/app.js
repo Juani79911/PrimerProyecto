@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if(usuarioValido){
       localStorage.setItem("usuarioLogueado", JSON.stringify({ nombre: usuarioValido.nombre }));
-      window.location.href = "../pagina.html"; // Ajusta la ruta
+      window.location.href = "../index.html"; // Ajusta la ruta
     } else {
       mensaje.textContent = "Correo o contraseña incorrectos.";
       mensaje.style.color = "red";
